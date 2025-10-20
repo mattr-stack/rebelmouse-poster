@@ -1,0 +1,16 @@
+ Build a Python-driven agent that watches Airtable for approved records, pulls the linked Google Drive content,
+  transforms it into RebelMouse-ready particles (title, author, teaser, body, images, tags/sections), uploads drafts to
+  premierguitar.com via the RebelMouse API, and updates Airtable with the new CMS status and URLs.
+
+ - Gathered Airtable schema details (Link to Content Files, Status, Author, Web Release, planned sections/tags in
+    Series table) and confirmed Google Docs in Drive as content source with embedded image references.
+  - Collected RebelMouse access pattern: site-root host with X-RMAuth, basename lookup, headline requirement on updates,
+    prevent_modifying_updated_ts, tag/section expectations still pending.
+  - Added fetch_rebelmouse_article.py helper that pulls article JSON, supports site root or central API, normalizes the
+    base URL, retries on 429/5xx, and prints detailed errors; adjusted to detect host automatically and avoid lingering
+    RM_API_BASE.
+  - Encountered 403 errors due to stale RM_API_BASE and clarified how to reset env vars; noted history > file only works
+    in the interactive shell where history exists.
+
+  Next, once a RebelMouse sample payload is captured (after clearing env vars or using central host explicitly), we can
+  continue designing the agent pipeline.
